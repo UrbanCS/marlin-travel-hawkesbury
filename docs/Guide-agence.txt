@@ -1,0 +1,36 @@
+MARLIN TRAVEL HAWKESBURY
+Guide de l’agence
+
+Application      https://appmarlintravel.ca/
+Administration   https://appmarlintravel.ca/admin.html
+Agence           https://www.marlintravel.ca/fr/agences-de-voyages/hawkesbury/hawkesbury-42576
+
+1. Installer et vérifier les notifications
+
+Sur iPhone ou iPad (iOS ou iPadOS 16.4 et plus récent), ouvrez le site dans Safari. Dans Partager, choisissez « Sur l’écran d’accueil ». Ouvrez ensuite l’application à partir de son icône. Sur Android, utilisez le menu de Chrome pour l’ajouter à l’écran d’accueil.
+
+Sur l’accueil, sélectionnez les sujets voulus, puis touchez « Activer les notifications ». Acceptez la demande de l’appareil. La cloche vous ramène aux préférences pour enregistrer un changement ou vous désabonner.
+
+Avant de diffuser le code QR, vérifiez sur deux appareils de l’agence le ciblage des notifications. Choisissez une catégorie différente sur chacun. Dans l’espace agence, vérifiez qu’il n’y a aucun autre abonné dans la catégorie choisie pour l’essai. Publiez une annonce de test, contrôlez la réception sur le bon appareil, puis archivez-la. Une notification envoyée ne peut pas être rappelée.
+
+2. Publier
+
+Ouvrez l’administration avec le mot de passe conservé séparément. Dans Publications, choisissez une catégorie, saisissez un titre et un texte, puis ajoutez au besoin un lien HTTPS vers marlintravel.ca et une date de fin. Les dates de fin sont inclusives à l’heure de Toronto.
+
+La publication apparaît dans Promotions pour tous. Pour avertir aussi les appareils abonnés à la catégorie, cochez « Envoyer aussi une notification ». Relisez l’aperçu et vérifiez le nombre d’appareils avant de publier. Un envoi accepté par le service de notification ne garantit pas sa lecture ou sa réception. Si l’envoi semble interrompu, vérifiez l’historique avant de recommencer.
+
+Le bouton Archiver retire la publication de l’application. Les quatre cartes permanentes et les raccourcis de recherche mènent au site Marlin Travel. Les annonces de l’agence sont gérées dans cet espace et ne sont pas importées automatiquement. Le calendrier et les favoris sont personnels à chaque appareil.
+
+3. Attribuer des points
+
+Le programme est désactivé au départ. Fixez les règles d’attribution, les conditions d’utilisation et le traitement des remboursements avant de l’activer dans Fidélité.
+
+Choisissez Créer un membre. Notez son numéro dans son dossier à l’agence. Remettez le code confidentiel directement au client. Il ne s’affiche qu’une fois. Si le client le perd, vérifiez son identité avant d’émettre un nouveau code.
+
+Dans Mes voyages, le client se connecte et entre le numéro de facture. Dans Fidélité, vérifiez dans votre logiciel que la facture appartient au membre et a été payée. Saisissez les points à accorder et approuvez ou refusez la demande. En cas de remboursement, utilisez l’historique pour annuler le crédit. Le module ne communique pas avec le logiciel de facturation et ne gère pas les échanges de points contre un rabais.
+
+4. Exploitation
+
+Conservez le mot de passe de gestion dans un gestionnaire de mots de passe. Déconnectez-vous après utilisation. Seul le lien public ou le code QR doit être distribué aux voyageurs.
+
+Le paquet contient le code déployable, les images et les bibliothèques PHP. Le dossier privé .hawkesbury, à côté de public_html sur le serveur, contient la base SQLite, les abonnements, les clés de notification et les comptes membres. Incluez-le dans les sauvegardes privées et ne le placez jamais dans le répertoire public. L’archive de l’application seule ne sauvegarde pas ces données. Pour une mise à jour, conservez la configuration et les données privées et changez la version du cache dans sw.js.

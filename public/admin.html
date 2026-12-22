@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Gestion | Marlin Travel Hawkesbury</title>
+<link rel="icon" href="img/icon-64.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="points.css"><link rel="stylesheet" href="admin.css"><script src="admin.js" type="module"></script></head>
+<body class="admin">
+<header id="top"><div class="bound bar"><a class="brand" href="./"><img src="img/logo.svg" alt="Marlin Travel"><span>Hawkesbury</span></a><a href="./" class="appLink">Voir l’appli</a></div></header>
+<main class="bound sub">
+<form class="fields panel" id="login" hidden><h1>Espace agence</h1><label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button class="primary">Connexion</button></form>
+<div id="tools" hidden>
+<div class="titleline"><h1>Espace agence</h1><button class="link" id="logout">Déconnexion</button></div>
+<div class="actions"><button class="primary small" id="news">Publications</button><button class="link" id="loyalty">Fidélité</button></div>
+<div id="pointsAdmin" hidden></div>
+<div id="editor">
+<div id="stats"></div>
+<div class="columns">
+<form class="panel fields" id="publish">
+<h2>Nouvelle publication</h2>
+<label>Catégorie<select name="category"></select></label>
+<label>Titre<input name="title" required maxlength="80"></label>
+<label>Message<textarea rows="4" name="body" required maxlength="280"></textarea></label>
+<label>Lien Marlin Travel (facultatif)<input name="url" type="url" maxlength="1000" placeholder="https://www.marlintravel.ca/fr/…"></label>
+<label>Afficher jusqu’au (facultatif)<input name="expires" type="date"></label>
+<label class="check"><input type="checkbox" name="send"> Envoyer aussi une notification</label>
+<p id="audience"></p>
+<button class="primary">Prévisualiser</button>
+</form>
+<div><h2>Historique</h2><div id="history"></div></div>
+</div></div></div>
+<p id="feedback" role="status"></p>
+</main>
+<dialog id="sheet"><h2>Aperçu</h2><div id="proof" class="post"></div><p id="notice"></p><div class="actions"><button class="primary" id="publishNow">Publier</button><button class="link" id="cancel">Modifier</button></div></dialog>
+</body></html>

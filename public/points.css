@@ -1,0 +1,45 @@
+.loyalty:empty,.loyalty [role=status]:empty{display:none}
+.loyalty{
+  display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:20px;
+  padding:clamp(16px,3vw,26px);border:1px solid #d9e7f3;border-radius:20px;
+  color:#09274d;background:white;box-shadow:0 5px 20px #093e7512;overflow-wrap:anywhere;
+  font-size:15px;line-height:1.5;text-align:left
+}
+.loyalty .lp-row,.loyalty form,.loyalty .lp-list>div{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap
+}
+.loyalty h2,.loyalty h3,.loyalty p{margin:0}
+.loyalty h2{font-size:1.35rem}
+.loyalty h3{font-size:1.05rem}
+.loyalty p,.loyalty small{color:#466587;font-size:.9rem}
+.loyalty small{display:block;margin-top:2px}
+.loyalty a,.loyalty summary{font-weight:700;color:#005bb8;cursor:pointer}
+.loyalty a{text-decoration:underline}
+.loyalty form{align-items:flex-end;margin:0;flex:1 1 255px}
+.loyalty label{display:block;font-size:.9rem;font-weight:700;flex:1 1 145px;min-width:0}
+.loyalty input{
+  display:block;box-sizing:border-box;font:inherit;font-size:16px;border:1px solid #85aacb;
+  width:100%;min-width:0;padding:9px 12px;margin:5px 0 0;color:#09274d;border-radius:10px;background:#fff
+}
+.loyalty button{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  color:#fff;background:#005bb8;border:0;border-radius:24px;cursor:pointer;
+  font:inherit;font-weight:750;font-size:.875rem;line-height:1.35;min-height:44px;padding:10px 16px
+}
+.loyalty button.lp-secondary{background:#e9f5ff;color:#00569f}
+.loyalty button:hover{background:#003f84;color:#fff}
+.loyalty[aria-busy=true] button{opacity:.6;cursor:wait}
+.loyalty .lp-balance,.loyalty .lp-secret{display:grid;gap:6px;border-radius:16px;padding:18px}
+.loyalty .lp-balance{color:white;background:linear-gradient(120deg,#003976,#006db2)}
+.loyalty .lp-balance strong{font-size:1.7rem}
+.loyalty .lp-secret{background:#e9f5ff}
+.loyalty .lp-secret code{font-size:1.05rem;user-select:all}
+.loyalty .lp-secret button{background:white;color:#00569f}
+.loyalty .lp-list>div{border-top:1px solid #d9e7f3;padding:14px 0;align-items:flex-end}
+.loyalty .lp-list>div>div{flex:1 1 175px;min-width:0;align-self:center}
+.loyalty .lp-status{background:#eff4f9;color:#405c74;padding:6px 10px;border-radius:10px;font-size:.85rem;font-weight:700;align-self:center}
+.loyalty .lp-pending{background:#fff4d6;color:#815207}
+.loyalty .lp-approved,.loyalty [role=status]{background:#e5f9f3;color:#055d51}
+.loyalty [role=status]{padding:12px 14px;border-radius:12px}
+.loyalty [role=status].lp-error{background:#fff0ed;color:#9b3026}
+.loyalty details>p{margin:10px 0}

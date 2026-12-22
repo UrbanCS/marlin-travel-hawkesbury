@@ -1,0 +1,10 @@
+.admin main{max-width:1000px;margin-bottom:90px}.appLink{margin-left:auto;font-weight:750;font-size:14px}
+#login{max-width:425px;margin:5vh auto}#login h1{font-size:28px}
+#stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:25px 0}
+#stats>div{border-radius:14px;background:white;padding:14px;box-shadow:var(--shadow);font-size:13px}
+#stats b{display:block;font-size:24px;color:var(--blue)}
+#history{margin-top:15px}#history .post{font-size:14px}#proof{margin-top:20px;overflow-wrap:anywhere}
+#feedback:not(:empty){position:fixed;bottom:12px;left:50%;transform:translateX(-50%);background:#07376b;color:white;border-radius:15px;box-shadow:var(--shadow);padding:15px;font-size:15px;width:max-content;max-width:93%;z-index:9}
+#pointsAdmin{margin-top:20px}
+#notice,#audience{font-size:14px}
+.admin .bar{height:88px}

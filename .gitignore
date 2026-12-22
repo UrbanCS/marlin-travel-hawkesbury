@@ -1,0 +1,16 @@
+/public/api/config.php
+/public/api/vendor/
+.hawkesbury/
+.env
+.env.*
+*.sqlite*
+*.db
+*.pem
+*.key
+*.log
+*.zip
+*.bak
+Acces-prive*
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,16 @@
+{
+    "name": "hawkesbury/marlin-notifications",
+    "description": "Gestion des avis de voyage et des abonnements Web Push",
+    "type": "project",
+    "require": {
+        "php": ">=8.2",
+        "ext-pdo_sqlite": "*",
+        "minishlink/web-push": "^11.0.1",
+        "php-http/guzzle7-adapter": "^1.1"
+    },
+    "config": {
+        "platform": {"php": "8.2.0"},
+        "allow-plugins": {"php-http/discovery": false},
+        "optimize-autoloader": true
+    }
+}
