@@ -42,6 +42,9 @@ nav a .i{width:20px}
 .primary{border-radius:50px;font-size:15px;font-weight:750;min-height:48px;justify-content:center;gap:10px;padding:11px 24px;text-align:center;box-shadow:0 4px 10px #025fba19}
 .primary.small{font-size:14px;min-height:42px;padding:9px 17px;gap:6px}
 .search{box-shadow:0 3px 12px #00367630;background:white;color:#004e9f;padding:14px 25px;font-size:16px}
+.heroActions{display:flex;gap:14px;flex-wrap:wrap}
+.installApp{background:#39e4fa;color:#032d5b;box-shadow:0 4px 14px #00295240;font-size:16px;font-weight:800}
+@media(display-mode:standalone){.installApp{display:none}}
 .overlap{margin-top:-54px;position:relative}
 .services{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
 .service,.panel,.row,.empty{background:white;box-shadow:var(--shadow);border-radius:20px}
@@ -137,6 +140,9 @@ nav a[aria-current] .i{fill:#d4f3ff;stroke-width:2.3}
 .hero .bound{padding:env(safe-area-inset-top) 0 2% 4%}
 .hero h1{font-size:clamp(29px,7.65vw,43px);line-height:1.12}
 .swoosh{width:40%;margin:6px 0 0 7%}
+.hero .bound:has(.installApp:not([hidden])){padding-top:calc(60px + env(safe-area-inset-top))}
+.installApp{margin-top:14px;font-size:14px;min-height:44px;padding:10px 18px}
+.installApp .i{width:20px;height:20px}
 .overlap{margin-top:-40px;padding-bottom:0}
 .services{grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px}
 .service{min-height:90px;border-radius:16px;gap:6px;font-size:clamp(12px,3.45vw,15px);line-height:1.12;padding:10px 6px}

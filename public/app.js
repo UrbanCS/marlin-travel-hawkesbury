@@ -32,9 +32,21 @@ function show(title,html){
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e})
 const standalone=()=>navigator.standalone||matchMedia('(display-mode: standalone)').matches
 const apple=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)
-function install(){
+const installButton=$('.installApp')
+installButton.hidden=Boolean(standalone())
+window.addEventListener('appinstalled',()=>{
+ installPrompt=null
+ installButton.hidden=true
+ toast('Application installée.')
+})
+async function install(){
+ if(installPrompt&&!standalone()){
+  const prompt=installPrompt
+  installPrompt=null
+  sheet.close()
+  try{await prompt.prompt();return}catch{ /* Le navigateur peut avoir retiré son invitation. */ }
+ }
  show('Installer l’application',standalone()?'<p>L’application est déjà ouverte en mode autonome.</p>':`
- ${installPrompt?'<button class="primary" data-go="prompt">Installer sur cet appareil</button><br>':''}
  <h3>Sur iPhone ou iPad</h3><ol><li>Ouvrez cette page dans Safari.</li><li>Touchez ${icon('share')} Partager, puis « Sur l’écran d’accueil ».</li><li>Ajoutez l’application et ouvrez-la à partir de son icône.</li></ol>
  <h3>Sur Android</h3><p>Dans le menu ⋮ de Chrome, choisissez « Ajouter à l’écran d’accueil », puis « Installer ».</p>
  <h3>Sur ordinateur</h3><p>Dans Chrome ou Edge, utilisez l’option d’installation dans la barre d’adresse ou le menu du navigateur.</p>`)
@@ -97,7 +109,7 @@ async function share(){
  if(navigator.share)try{await navigator.share({title:'Marlin Travel Hawkesbury',url});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(url);sheet.close();toast('Lien copié.')}catch{show('Partager',`<p>${esc(url)}</p>`)}
 }
-const actions={menu,search,new:newTrip,install,alerts,privacy,share,close:()=>sheet.close(),prompt:async()=>{await installPrompt?.prompt();installPrompt=null;sheet.close()}}
+const actions={menu,search,new:newTrip,install,alerts,privacy,share,close:()=>sheet.close()}
 document.addEventListener('click',e=>{
  if(e.target===sheet||e.target.closest('dialog a'))sheet.close()
  const b=e.target.closest('button')
