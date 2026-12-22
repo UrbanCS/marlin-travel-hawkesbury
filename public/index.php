@@ -12,12 +12,14 @@
 <link rel="apple-touch-icon" href="img/icon-180.png">
 <link rel="preload" as="font" href="font.woff2" crossorigin>
 <link rel="preload" as="image" href="img/hero.webp">
-<link rel="stylesheet" href="style.css?v=1.2">
+<link rel="stylesheet" href="style.css?v=1.3">
 <link rel="stylesheet" href="points.css">
 <script src="app.js?v=1.2" type="module"></script>
 </head>
 <body>
-<header id="top"><div class="bound bar">
+<header id="top">
+<button class="installApp" type="button" data-go="install"><svg class="i" aria-hidden="true"><use href="icons.svg#download"/></svg> Installer l’application <svg class="i" aria-hidden="true"><use href="icons.svg#chevron-right"/></svg></button>
+<div class="bound bar">
 <button class="round burger" data-go="menu" aria-label="Menu"><svg class="i"><use href="icons.svg#menu"/></svg></button>
 <a class="brand" href="#accueil"><img width="277" height="56" src="img/logo.svg" alt="Marlin Travel"><span>Hawkesbury</span></a>
 <nav aria-label="Navigation principale" id="nav"></nav>
@@ -28,10 +30,7 @@
 <div class="hero"><div class="bound">
 <h1>Vos vacances<br>commencent <span>ici&nbsp;!</span></h1>
 <svg class="swoosh" viewBox="0 0 248 19" aria-hidden="true"><path d="M4 12 Q104 -9 245 12 Q121 3 6 19 Q-1 19 4 12" fill="#12d8f5"/></svg>
-<div class="heroActions">
-<button class="primary installApp" type="button" data-go="install"><svg class="i" aria-hidden="true"><use href="icons.svg#download"/></svg> Installer l’application</button>
 <button class="primary search desktopSearch" data-go="search"><svg class="i"><use href="icons.svg#search"/></svg> Rechercher un voyage</button>
-</div>
 </div></div>
 <div class="bound overlap">
 <div class="services" id="services"></div>

@@ -7,7 +7,7 @@ Agence           https://www.marlintravel.ca/fr/agences-de-voyages/hawkesbury/ha
 
 1. Installer et vérifier les notifications
 
-Sur la page d’accueil, touchez « Installer l’application » sous le titre « Vos vacances commencent ici ! ». Confirmez l’installation si le navigateur la propose ou suivez les instructions affichées pour votre appareil.
+Touchez le bandeau turquoise « Installer l’application » tout en haut de la page, au-dessus du logo. Confirmez l’installation si le navigateur la propose ou suivez les instructions affichées pour votre appareil.
 
 Sur iPhone ou iPad (iOS ou iPadOS 16.4 et plus récent), ouvrez le site dans Safari. Dans Partager, choisissez « Sur l’écran d’accueil ». Ouvrez ensuite l’application à partir de son icône. Sur Android, utilisez le menu de Chrome pour l’ajouter à l’écran d’accueil.
 

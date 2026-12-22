@@ -1,5 +1,5 @@
-const version='hawkesbury-1-2'
-const files=['./','app.js?v=1.2','common.js','style.css?v=1.2','icons.svg','font.woff2','italic.woff2','manifest.webmanifest','points.js','points.css','img/logo.svg','img/hero.webp','img/beach.webp','img/cruise.webp','img/greece.webp','img/resort.webp','img/icon-64.png','img/icon-180.png','img/icon-192.png','img/icon-512.png']
+const version='hawkesbury-1-3'
+const files=['./','app.js?v=1.2','common.js','style.css?v=1.3','icons.svg','font.woff2','italic.woff2','manifest.webmanifest','points.js','points.css','img/logo.svg','img/hero.webp','img/beach.webp','img/cruise.webp','img/greece.webp','img/resort.webp','img/icon-64.png','img/icon-180.png','img/icon-192.png','img/icon-512.png']
 const root=self.registration.scope
 const assets=files.map(f=>new URL(f,root).href)
 self.addEventListener('install',e=>e.waitUntil(caches.open(version).then(c=>c.addAll(files)).then(()=>self.skipWaiting())))
