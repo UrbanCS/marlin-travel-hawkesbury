@@ -80,6 +80,25 @@ function route(){
  if(id==='promotions')feed(pid)
  if(key==='notifications')alerts()
 }
+function renderBell(unread){
+ const bell=$('.bell')
+ bell.classList.toggle('on',unread)
+ bell.setAttribute('aria-label',unread?'Mes notifications, nouvelle alerte':'Mes notifications')
+}
+function syncBell(){
+ navigator.serviceWorker?.controller?.postMessage({type:'bell:sync'})
+}
+function clearBell(){
+ renderBell(false)
+ navigator.serviceWorker?.controller?.postMessage({type:'bell:read'})
+}
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.addEventListener('message',e=>{
+  if(e.data?.type==='bell:state')renderBell(e.data.unread===true)
+ })
+ navigator.serviceWorker.addEventListener('controllerchange',syncBell)
+ window.addEventListener('pageshow',syncBell)
+}
 function alerts(){sheet.close();if($('#accueil').hidden){location.hash='notifications';return}
  $('#alerts').scrollIntoView({block:'center'});$('#options input').focus({preventScroll:true})}
 function newTrip(){
@@ -109,7 +128,7 @@ async function share(){
  if(navigator.share)try{await navigator.share({title:'Marlin Travel Hawkesbury',url});return}catch(e){if(e.name==='AbortError')return}
  try{await navigator.clipboard.writeText(url);sheet.close();toast('Lien copié.')}catch{show('Partager',`<p>${esc(url)}</p>`)}
 }
-const actions={menu,search,new:newTrip,install,alerts,privacy,share,close:()=>sheet.close()}
+const actions={menu,search,new:newTrip,install,alerts:()=>{clearBell();alerts()},privacy,share,close:()=>sheet.close()}
 document.addEventListener('click',e=>{
  if(e.target===sheet||e.target.closest('dialog a'))sheet.close()
  const b=e.target.closest('button')
@@ -133,7 +152,6 @@ const selected=()=>[...document.querySelectorAll('#options :checked')].map(n=>n.
 $('#options').innerHTML=Object.entries(topics).map(([id,label])=>`<label><input type="checkbox" value="${id}" ${load('topics',Object.keys(topics)).includes(id)?'checked':''}>${label}</label>`).join('')
 function updateControls(){
  const on=!!subscription&&!!load('subscribed',false)
- $('.bell').classList.toggle('on',on)
  activate.textContent=on?'Enregistrer mes choix':'Activer les notifications'
  cancel.hidden=!subscription
  if(apple&&!standalone())activate.textContent='Installer pour recevoir les alertes'
@@ -153,6 +171,7 @@ async function setup(){
  if('serviceWorker' in navigator){
   await navigator.serviceWorker.register('./sw.js')
   registration=await navigator.serviceWorker.ready
+  syncBell()
   if(registration.pushManager)subscription=await registration.pushManager.getSubscription()
  }
  }catch{status.textContent='Impossible de préparer les alertes. Rechargez la page.'}
@@ -186,12 +205,12 @@ $('#subscribe').onsubmit=async e=>{
 }
 cancel.onclick=async()=>{
  busy(true)
- try{await api('unsubscribe',{subscription});await subscription.unsubscribe();subscription=null;save('subscribed',false);save('topics',[]);document.querySelectorAll('#options input').forEach(n=>n.checked=false);status.textContent='Vous ne recevrez plus de notifications sur cet appareil.'}
+ try{await api('unsubscribe',{subscription});await subscription.unsubscribe();subscription=null;clearBell();save('subscribed',false);save('topics',[]);document.querySelectorAll('#options input').forEach(n=>n.checked=false);status.textContent='Vous ne recevrez plus de notifications sur cet appareil.'}
  catch{status.textContent='Désabonnement incomplet. Vérifiez votre connexion et réessayez.'}
  finally{busy(false);updateControls()}
 }
 window.addEventListener('hashchange',route)
 window.addEventListener('online',()=>feed())
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)feed()})
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){syncBell();feed()}})
 cards();route();updateControls();setup()
 if($('#promotions').hidden)feed()

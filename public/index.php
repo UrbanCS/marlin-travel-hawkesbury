@@ -14,7 +14,7 @@
 <link rel="preload" as="image" href="img/hero.webp">
 <link rel="stylesheet" href="style.css?v=1.3">
 <link rel="stylesheet" href="points.css">
-<script src="app.js?v=1.2" type="module"></script>
+<script src="app.js?v=1.4" type="module"></script>
 </head>
 <body>
 <header id="top">

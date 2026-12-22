@@ -11,7 +11,7 @@ Touchez le bandeau turquoise « Installer l’application » tout en haut de la 
 
 Sur iPhone ou iPad (iOS ou iPadOS 16.4 et plus récent), ouvrez le site dans Safari. Dans Partager, choisissez « Sur l’écran d’accueil ». Ouvrez ensuite l’application à partir de son icône. Sur Android, utilisez le menu de Chrome pour l’ajouter à l’écran d’accueil.
 
-Sur l’accueil, sélectionnez les sujets voulus, puis touchez « Activer les notifications ». Acceptez la demande de l’appareil. La cloche vous ramène aux préférences pour enregistrer un changement ou vous désabonner.
+Sur l’accueil, sélectionnez les sujets voulus, puis touchez « Activer les notifications ». Acceptez la demande de l’appareil. Le point turquoise signale une nouvelle alerte. Il disparaît quand vous ouvrez la dernière notification ou touchez la cloche. La cloche vous ramène aux préférences sans modifier votre abonnement.
 
 Avant de diffuser le code QR, vérifiez sur deux appareils de l’agence le ciblage des notifications. Choisissez une catégorie différente sur chacun. Dans l’espace agence, vérifiez qu’il n’y a aucun autre abonné dans la catégorie choisie pour l’essai. Publiez une annonce de test, contrôlez la réception sur le bon appareil, puis archivez-la. Une notification envoyée ne peut pas être rappelée.
 
