@@ -54,11 +54,14 @@ function activePosts(PDO $db): array
 
 function adminPosts(PDO $db): array
 {
-    $q = $db->query('SELECT '.POST_FIELDS.',archived,sent,failed,requested FROM posts ORDER BY id DESC LIMIT 250');
+    $q = $db->query('SELECT '.POST_FIELDS.',archived,sent,failed,requested,
+        EXISTS (SELECT 1 FROM watch_seen w WHERE w.post_id=posts.id) AS automatic
+        FROM posts ORDER BY id DESC LIMIT 250');
     $posts = $q->fetchAll();
     foreach ($posts as &$post) {
         $post['archived'] = (bool)$post['archived'];
         $post['requested'] = (bool)$post['requested'];
+        $post['automatic'] = (bool)$post['automatic'];
     }
     return $posts;
 }

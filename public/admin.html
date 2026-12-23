@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="fr-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Gestion | Marlin Travel Hawkesbury</title>
-<link rel="icon" href="img/icon-64.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="points.css"><link rel="stylesheet" href="admin.css"><script src="admin.js" type="module"></script></head>
+<link rel="icon" href="img/icon-64.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="points.css"><link rel="stylesheet" href="admin.css?v=1.5"><script src="admin.js?v=1.5" type="module"></script></head>
 <body class="admin">
 <header id="top"><div class="bound bar"><a class="brand" href="./"><img src="img/logo.svg" alt="Marlin Travel"><span>Hawkesbury</span></a><a href="./" class="appLink">Voir l’appli</a></div></header>
 <main class="bound sub">
@@ -11,6 +11,12 @@
 <div id="pointsAdmin" hidden></div>
 <div id="editor">
 <div id="stats"></div>
+<section id="watch" class="panel" aria-labelledby="watchTitle" hidden>
+<div class="titleline"><h2 id="watchTitle">Alertes automatiques</h2><button type="button" class="link" id="reloadWatch">Actualiser l’état</button></div>
+<p>Vérification toutes les 30 minutes. Seuls les abonnés à la catégorie concernée reçoivent l’alerte.</p>
+<div id="sources" aria-live="polite"></div>
+<p>En pause, les vérifications continuent. Les nouveautés détectées pendant la pause ne seront pas publiées à la reprise. Vous pouvez toujours publier manuellement.</p>
+</section>
 <div class="columns">
 <form class="panel fields" id="publish">
 <h2>Nouvelle publication</h2>

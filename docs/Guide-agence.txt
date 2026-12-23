@@ -21,9 +21,19 @@ Ouvrez l’administration avec le mot de passe conservé séparément. Dans Publ
 
 La publication apparaît dans Promotions pour tous. Pour avertir aussi les appareils abonnés à la catégorie, cochez « Envoyer aussi une notification ». Relisez l’aperçu et vérifiez le nombre d’appareils avant de publier. Un envoi accepté par le service de notification ne garantit pas sa lecture ou sa réception. Si l’envoi semble interrompu, vérifiez l’historique avant de recommencer.
 
-Le bouton Archiver retire la publication de l’application. Les quatre cartes permanentes et les raccourcis de recherche mènent au site Marlin Travel. Les annonces de l’agence sont gérées dans cet espace et ne sont pas importées automatiquement. Le calendrier et les favoris sont personnels à chaque appareil.
+Le bouton Archiver retire la publication de l’application. Les quatre cartes permanentes et les raccourcis de recherche mènent au site Marlin Travel. Le calendrier et les favoris sont personnels à chaque appareil.
 
-3. Attribuer des points
+3. Suivre les alertes automatiques
+
+Dans Publications, la section « Alertes automatiques » indique, pour chaque source, le dernier contrôle et le nombre de fiches repérées. « Actualiser l’état » relit le bilan sans déclencher d’envoi.
+
+Le serveur vérifie les deux pages toutes les 30 minutes. Les nouvelles fiches de https://www.marlintravel.ca/fr/nos-offres sont associées à « Meilleures offres du moment ». Les nouveaux itinéraires publiés dans les fiches de l’agence de Hawkesbury sont associés à « Idées de voyage ». Les résultats des moteurs de réservation, les changements de prix et les nouvelles générales du réseau ne sont pas suivis. Les concours et les promotions propres à l’agence peuvent toujours être envoyés à la main, tout comme les deux autres catégories.
+
+La première lecture valide sert de référence, sans alerte. Ensuite, les nouvelles fiches d’une même catégorie repérées au même passage donnent lieu à une publication dans Promotions et à une alerte groupée aux abonnés de cette catégorie. « Voir les détails » mène à la fiche ou à la liste officielle. Une publication automatique est archivée quand toutes ses fiches disparaissent de la liste. L’historique distingue les publications automatiques des publications manuelles. Vérifiez-le avant de relayer une même offre à la main.
+
+« Mettre en pause » suspend les publications et les alertes de la source choisie. Les fiches détectées pendant la pause sont mémorisées et ne seront pas envoyées à la reprise. Si une page ne répond pas ou n’est plus reconnue, sa dernière liste valide est conservée. Le contrôle suivant réessaie. Si le problème persiste, vérifiez la page officielle et la tâche planifiée chez l’hébergeur. Les envois manuels restent disponibles.
+
+4. Attribuer des points
 
 Le programme est désactivé au départ. Fixez les règles d’attribution, les conditions d’utilisation et le traitement des remboursements avant de l’activer dans Fidélité.
 
@@ -31,7 +41,7 @@ Choisissez Créer un membre. Notez son numéro dans son dossier à l’agence. R
 
 Dans Mes voyages, le client se connecte et entre le numéro de facture. Dans Fidélité, vérifiez dans votre logiciel que la facture appartient au membre et a été payée. Saisissez les points à accorder et approuvez ou refusez la demande. En cas de remboursement, utilisez l’historique pour annuler le crédit. Le module ne communique pas avec le logiciel de facturation et ne gère pas les échanges de points contre un rabais.
 
-4. Exploitation
+5. Exploitation
 
 Conservez le mot de passe de gestion dans un gestionnaire de mots de passe. Déconnectez-vous après utilisation. Seul le lien public ou le code QR doit être distribué aux voyageurs.
 

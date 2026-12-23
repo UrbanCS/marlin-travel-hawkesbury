@@ -31,7 +31,7 @@ if ($action === 'logout') {
 if ($action === 'admin' && !isAdmin()) {
     respond(['authenticated'=>false]);
 }
-if (in_array($action, ['publish','archive'], true)) {
+if (in_array($action, ['publish','archive','watch'], true)) {
     requireAdmin();
 }
 if (session_status() === PHP_SESSION_ACTIVE) {
@@ -41,6 +41,10 @@ require_once __DIR__.'/notifications.php';
 
 $db = db();
 initializePush($db);
+if ($action === 'admin' || $action === 'watch') {
+    require_once __DIR__.'/watch.php';
+    initializeWatch($db);
+}
 
 switch ($action) {
     case 'feed':
@@ -53,7 +57,16 @@ switch ($action) {
         }
         respond(['posts'=>$posts, 'publicKey'=>$key, 'ready'=>$key !== '']);
     case 'admin':
-        respond(['authenticated'=>true, 'posts'=>adminPosts($db), 'counts'=>counts($db)]);
+        respond(['authenticated'=>true, 'posts'=>adminPosts($db), 'counts'=>counts($db), 'watch'=>watchState($db)]);
+    case 'watch':
+        $input = payload();
+        $category = $input['category'] ?? null;
+        $paused = $input['paused'] ?? null;
+        if (!is_string($category) || !isset(WATCH_SOURCES[$category]) || !is_bool($paused)) {
+            fail(422, 'Paramètres de veille invalides.');
+        }
+        $db->prepare('UPDATE watch_sources SET paused=? WHERE category=?')->execute([(int)$paused, $category]);
+        respond(['ok'=>true]);
     case 'subscribe':
     case 'unsubscribe':
         limit('subscriptions', 80, 600);

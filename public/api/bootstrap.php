@@ -17,6 +17,9 @@ function respond(array $result): never
 
 function fail(int $status, string $message): never
 {
+    if (PHP_SAPI === 'cli') {
+        throw new RuntimeException($message, $status);
+    }
     http_response_code($status);
     respond(['error' => $message]);
 }
@@ -44,7 +47,7 @@ function db(): PDO
     if (isset($db)) {
         return $db;
     }
-    $root = realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: dirname(__DIR__);
+    $root = PHP_SAPI === 'cli' ? dirname(__DIR__) : (realpath($_SERVER['DOCUMENT_ROOT'] ?? '') ?: dirname(__DIR__));
     $path = config()['data_dir'] ?: dirname($root).'/.hawkesbury';
     umask(0077);
     if (!is_dir($path) && !@mkdir($path, 0700, true) && !is_dir($path)) {
@@ -132,6 +135,9 @@ function requireAdmin(): void
     }
 }
 
+if (PHP_SAPI === 'cli') {
+    return;
+}
 $host = strtolower($_SERVER['HTTP_HOST'] ?? '');
 $local = PHP_SAPI === 'cli-server' && preg_match('/^(localhost|127\.0\.0\.1|\[::1\])(:\d+)?$/D', $host);
 $secure = !empty($_SERVER['HTTPS']) && strtolower($_SERVER['HTTPS']) !== 'off';

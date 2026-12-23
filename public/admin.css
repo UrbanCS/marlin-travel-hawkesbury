@@ -8,3 +8,27 @@
 #pointsAdmin{margin-top:20px}
 #notice,#audience{font-size:14px}
 .admin .bar{height:88px}
+#watch .titleline{margin-bottom:4px;flex-wrap:wrap}
+#watch .link{min-height:40px}
+#watch p{margin:0;font-size:14px}
+#watch p:last-child{font-size:13px}
+#sources{margin:14px 0;border-bottom:1px solid var(--line)}
+.source{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) 145px;gap:15px;padding:14px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+.source h3{font-size:16px}
+.source small{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+.source button{background:var(--light);color:#00569f;font-size:14px;font-weight:750;min-height:44px;border-radius:22px;padding:8px 12px}
+.source button:hover{background:var(--blue);color:white}
+.source strong,.post .origin{font-size:12px;color:#006052;background:#def8f0;border-radius:8px;padding:4px 9px;display:inline-block}
+.source .paused{color:var(--muted);background:#eff4f9}
+.source .warning{color:#873b07;background:#fff1d6}
+.source .issue{color:#9b3026}
+.post .origin{margin-right:8px}
+@media(max-width:780px){
+.source{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.source button{grid-row:1;grid-column:2;font-size:13px}
+.source div+div{grid-column:1/-1}
+}
+@media(max-width:420px){
+.source{grid-template-columns:minmax(0,1fr)}
+.source button{grid-column:1;grid-row:auto}
+}
